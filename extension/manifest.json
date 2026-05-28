@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "NotebookLM Claude Bridge",
+  "version": "1.0.0",
+  "description": "Connects NotebookLM with Claude Code via MCP — read sources, create notes, ask questions.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://notebooklm.google.com/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://notebooklm.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NotebookLM Claude Bridge"
+  }
+}

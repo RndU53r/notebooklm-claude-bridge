@@ -1,0 +1,12 @@
+{
+  "_comment": "Add the 'notebooklm' block to your Claude Code MCP config.",
+  "_how": "Run:  claude mcp add notebooklm -- node /ABSOLUTE/PATH/TO/server/dist/index.js",
+  "_or":  "Manually merge the block below into ~/.claude/settings.json under 'mcpServers':",
+
+  "mcpServers": {
+    "notebooklm": {
+      "command": "node",
+      "args": ["/path/to/notebooklm-claude-bridge/server/dist/index.js"]
+    }
+  }
+}
